@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    ports: ['127.0.0.1:8000:8000']
+    volumes: ['./checkpoints:/app/checkpoints:ro','./results:/app/results:ro']
+  dashboard:
+    build: .
+    command: ['streamlit','run','dashboard/app.py','--server.address=0.0.0.0']
+    environment:
+      TB_API_URL: http://api:8000
+    ports: ['127.0.0.1:8501:8501']
+    volumes: ['./results:/app/results:ro','./data/metadata:/app/data/metadata:ro']

@@ -1,0 +1,42 @@
+# Python and local environments
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.coverage
+htmlcov/
+.vscode/
+.idea/
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+credentials.json
+token.json
+# Data, checkpoints and generated per-case artifacts
+data/raw/**
+!data/raw/shenzhen/
+!data/raw/montgomery/
+!data/raw/**/.gitkeep
+data/metadata/*
+!data/metadata/.gitkeep
+checkpoints/*
+!checkpoints/.gitkeep
+results/*
+!results/.gitkeep
+*.pt
+*.pth
+*.joblib
+*.onnx
+# Local backups and archives
+integration-backup-*/
+*.bak
+*.tmp
+*.zip
+*.tar.gz
+Thumbs.db
+.DS_Store
